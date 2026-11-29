@@ -1,9 +1,9 @@
 {
  "term": "115-2",
- "courses_with_meetings": 2075,
+ "courses_with_meetings": 2076,
  "full": 497,
  "partial": 19,
- "missing": 1559,
+ "missing": 1560,
  "split": 7,
  "conflict": 18,
  "list_cap": 50,
