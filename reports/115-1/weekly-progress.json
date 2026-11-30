@@ -6,12 +6,12 @@
  "syllabi": 2382,
  "status_counts": {
   "resolved": 1556,
-  "partial": 231,
-  "unparsed": 595
+  "partial": 230,
+  "unparsed": 596
  },
  "week_cells": {
   "total": 42876,
-  "with_topic": 28713,
-  "rate": 0.669675
+  "with_topic": 28710,
+  "rate": 0.669605
  }
 }
