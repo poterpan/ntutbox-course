@@ -5,7 +5,7 @@
  "partial": 10,
  "missing": 1297,
  "split": 7,
- "conflict": 0,
+ "conflict": 1,
  "list_cap": 50,
  "partial_ids": [
   "368169",
@@ -19,5 +19,7 @@
   "373567",
   "373588"
  ],
- "conflict_ids": []
+ "conflict_ids": [
+  "371995"
+ ]
 }
