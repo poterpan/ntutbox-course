@@ -3,14 +3,14 @@
   "calendar": {
    "_global": {
     "changed_at": "2026-11-19T09:34:30+08:00",
-    "checked_at": "2026-12-02T23:52:44+08:00",
+    "checked_at": "2026-12-04T04:21:56+08:00",
     "content_sha256": "d514510c4d6f8514286b9e4658ec715a374a354effcc8ac3ff688a7b284f399d"
    }
   },
   "campus_gis": {
    "_global": {
     "changed_at": "2026-11-16T07:52:12+08:00",
-    "checked_at": "2026-12-02T23:58:27+08:00",
+    "checked_at": "2026-12-04T04:27:44+08:00",
     "content_sha256": "0dde048e2b27cd6c21f8ee9565873a3094772f37282ec59770bf151bfccfb30b"
    }
   },
@@ -71,9 +71,9 @@
     "content_sha256": "210f4024f03366af0a3f1d03f89ea2bf22f8997c9050af979ad90b69bace00fa"
    },
    "115-2": {
-    "changed_at": "2026-12-02T23:56:58+08:00",
-    "checked_at": "2026-12-02T23:56:58+08:00",
-    "content_sha256": "145953c43f05e48cf4f90037d6371c1e79d0bece3e57f1be0cc87055b3ccb91c"
+    "changed_at": "2026-12-04T04:26:13+08:00",
+    "checked_at": "2026-12-04T04:26:13+08:00",
+    "content_sha256": "261b623942e37537bbe40aa64d63c870992f602c8946025ba4bab8e90ed43004"
    }
   },
   "details": {
@@ -190,9 +190,9 @@
     "content_sha256": "5eb6b5bc2b1fcb14fe841d98a575bab88862bca48684f32c443a5c1d6beef69b"
    },
    "115-2": {
-    "changed_at": "2026-12-02T23:52:00+08:00",
-    "checked_at": "2026-12-02T23:56:58+08:00",
-    "content_sha256": "3b31a7888bafe1ad9c847a9ace714219da3700ad212b7a9770897cbc306105bb"
+    "changed_at": "2026-12-04T04:21:00+08:00",
+    "checked_at": "2026-12-04T04:26:13+08:00",
+    "content_sha256": "57a2e1ba809deb5c0eb60599591c9ce16a143da480c8933f7f5fdbb5dc96de09"
    }
   },
   "mprograms": {
@@ -252,9 +252,9 @@
     "content_sha256": "64d68734e259cea6284f8359ce4a3a01a8053595f6000514faafefddbef515ee"
    },
    "115-2": {
-    "changed_at": "2026-12-02T23:58:27+08:00",
-    "checked_at": "2026-12-02T23:58:27+08:00",
-    "content_sha256": "f05f47a6e8ad729071782fa4011487d1a5533703a749903c379c2669f96d6c7c"
+    "changed_at": "2026-12-04T04:27:43+08:00",
+    "checked_at": "2026-12-04T04:27:43+08:00",
+    "content_sha256": "2411f18c7d20136aaaa62a9a55d9db7d077662f5289c5ad70ccb570a318e9859"
    }
   },
   "rooms": {
