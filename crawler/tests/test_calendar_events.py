@@ -181,13 +181,13 @@ def test_build_v1_noops_without_canonical(tmp_path):
 def test_real_snapshot_shape_matches_investigation():
     """對 2026-09-14 快照：661 筆、全天 538／有時刻 123、最遠 2027-07-03。
     數字出自 App 端的實測，任一項變動代表來源或 parser 行為改了。
-    feed 另經選課窗口開始時刻補正：35 筆全天轉成有時刻（selection_start）。"""
+    feed 另經選課窗口開始時刻補正：40 筆全天轉成有時刻（selection_start）。"""
     raw = parse_ics(SNAPSHOT.read_text(encoding="utf-8"))
     assert (sum(e.all_day for e in raw), sum(not e.all_day for e in raw)) == (538, 123)
     feed = parse_calendar_events(SNAPSHOT.read_text(encoding="utf-8"), today=dt.date(2026, 9, 16))
     assert len(feed.events) == 661
-    assert sum(e.all_day for e in feed.events) == 538 - 35
-    assert sum(not e.all_day for e in feed.events) == 123 + 35
+    assert sum(e.all_day for e in feed.events) == 538 - 40
+    assert sum(not e.all_day for e in feed.events) == 123 + 40
     assert feed.horizon.max_start == "2027-07-03"
     assert feed.horizon.ok is True
     # 全天事件一律 end-exclusive，轉 inclusive 後不得出現 end < start

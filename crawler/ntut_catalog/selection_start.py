@@ -3,7 +3,7 @@
 教務處在 Google 日曆建選課窗口時只填日期（全天事件）或 00:00，說明欄歷年只寫截止時刻、
 從不寫開始時刻；實際上系統是白天才開。不補的話 App 與週次表都會把窗口當成午夜就開。
 
-只動「全天」或「開始時刻剛好 00:00」的事件，且只補有明確來源的窗口類型與部別。
+只動「全天」或「開始時刻剛好 00:00」的事件，且只補有明確來源的窗口類型。
 結束一律不動：全天事件轉成有時刻時，結束取 inclusive 迄日的隔天 00:00（等同 ics 原本的
 end-exclusive DTEND），涵蓋的日期範圍不變。
 """
@@ -58,7 +58,8 @@ OPENING_RULES: Sequence[OpeningRule] = (
     # 日間部 09:00：教務處日間部舊生註冊須知（112-1～115-1），如
     #   https://oaa.ntut.edu.tw/var/file/8/1008/img/2867/810968687.pdf（115-1「9月7日(一)09:00起」）、
     #   https://oaa.ntut.edu.tw/var/file/8/1008/img/2867/255049978.pdf（114-2）。
-    # 進修部 15:00：只有行事曆留下的一筆「加選及無紀錄退選(進修部21:00 截止)」2021-09-13 15:00（110-1）。
+    # 進修部 15:00：單一來源——只有行事曆留下的一筆「加選及無紀錄退選(進修部21:00 截止)」
+    #   2021-09-13 15:00（110-1），沒有找到學校文件；與其他進修部窗口一致而採用。
     OpeningRule(
         name="post_start_add_drop",
         title=re.compile(r"加選及無紀錄退選"),
@@ -86,7 +87,7 @@ def _rule_for(ev: CalendarEvent) -> Optional[OpeningRule]:
 
 
 def _division(ev: CalendarEvent) -> Optional[str]:
-    """事件屬於哪個部別；一筆涵蓋兩個部別 → None（一筆事件放不下兩個開始時刻）。
+    """事件屬於哪個部別；一筆涵蓋兩個部別 → None。
 
     標題寫了部別就照標題。沒寫的看說明欄與截止時刻（17:00＝日間部、21:00＝進修部）；
     什麼線索都沒有 → 日間部：沒標部別的那筆是全校／日間部的（115-2 標題直接寫「(日間部/全校)」，
@@ -122,10 +123,8 @@ def correct_opening(ev: CalendarEvent) -> CalendarEvent:
     rule = _rule_for(ev)
     if rule is None or not _starts_at_midnight(ev):
         return ev
-    division = _division(ev)
-    if division is None:
-        return ev
-    opening = rule.day if division == DAY else rule.evening
+    # 一筆涵蓋兩個部別（None）放不下兩個開始時刻 → 取較早開放的日間部。
+    opening = rule.evening if _division(ev) == EVENING else rule.day
 
     if ev.all_day:
         start = dt.datetime.combine(dt.date.fromisoformat(ev.start_date), opening, TAIPEI)
