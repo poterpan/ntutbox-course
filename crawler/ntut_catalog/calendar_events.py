@@ -22,10 +22,11 @@ from models import (
 )
 from ntut_catalog.calendar_client import ICS_URL
 from ntut_catalog.ics import TAIPEI, parse_ics
+from ntut_catalog.selection_start import correct_openings
 
 logger = logging.getLogger(__name__)
 
-PARSER_VERSION = "calendar-events/1.0.0"
+PARSER_VERSION = "calendar-events/1.1.0"   # 1.1.0：選課窗口開始時刻補正
 
 # 上游若改版但仍回 HTTP 200，解析可能得到 0 筆。比照 programs.py:36-40 的既有防呆：
 # 拋錯（fail loud），不讓空結果被當成合法結果覆寫並清空既有 canonical。
@@ -90,7 +91,7 @@ def parse_calendar_events(
     today: Optional[dt.date] = None,
 ) -> CalendarEventsFeed:
     """ics 原文 → CalendarEventsFeed（純函式、不碰檔案、不碰網路）。"""
-    events = parse_ics(ics_text)
+    events = correct_openings(parse_ics(ics_text))
     if len(events) < _MIN_EVENTS:
         raise ValueError(
             "ics 解析出 0 筆事件——疑似上游改版或接錯端點，中止以保留既有資料"

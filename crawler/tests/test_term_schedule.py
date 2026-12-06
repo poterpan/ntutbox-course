@@ -74,8 +74,8 @@ def test_fallback_to_preselection_minus_lead_days(calendars):
     for w_list in (t.enrollment_windows for c in cals.values() for t in c.terms.values()):
         w_list[:] = [w for w in w_list if w.kind != "midterm_withdrawal"]
     assert PRESELECTION_LEAD_DAYS == 14
-    assert switch_at("115-1", cals.values()) == T("2026-11-23T00:00:00+08:00")   # 12/07 − 14d
-    assert switch_at("115-2", cals.values()) == T("2027-05-10T00:00:00+08:00")   # 05/24 − 14d
+    assert switch_at("115-1", cals.values()) == T("2026-11-23T09:00:00+08:00")   # 12/07 09:00 − 14d
+    assert switch_at("115-2", cals.values()) == T("2027-05-10T09:00:00+08:00")   # 05/24 09:00 − 14d
 
 
 def test_term_start_follows_calendar_administrative_start(calendars):
