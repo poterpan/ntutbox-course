@@ -73,23 +73,25 @@ def test_115_withdrawal_and_preselection_counts(terms):
     assert 400 <= w["count"] <= 450
     # 115-2 預選在 115-1 的檔裡，但 key 是被選學期 115-2
     o = s[("115-2", "預選")]
-    assert (o["first"], o["last"]) == ("2026-12-07T00:00:00+08:00", "2026-12-19T21:00:00+08:00")
+    assert (o["first"], o["last"]) == ("2026-12-07T09:00:00+08:00", "2026-12-19T21:00:00+08:00")
     assert 130 <= o["count"] <= 170                                   # 選課週 2 週約 150 次
     # 115-1 自己的預選（2026-06，發生在 114-2）不在 115 學年度的兩個檔裡
     assert ("115-1", "預選") not in s and ("115-2", "新生預選") not in s
     # 116-1 預選（2027-05-24）在 115-2 的檔裡；116-1 沒有自己的週次表也照排
     p = s[("116-1", "預選")]
-    assert (p["first"], p["last"]) == ("2027-05-24T00:00:00+08:00", "2027-06-05T21:00:00+08:00")
+    assert (p["first"], p["last"]) == ("2027-05-24T09:00:00+08:00", "2027-06-05T21:00:00+08:00")
 
 
 def test_preselection_slots_monitor_target_term(terms):
     by_at = {x["at"]: x for x in build_schedule(terms, None)["slots"]}
-    assert by_at["2026-12-07T00:00:00+08:00"] == {
-        "at": "2026-12-07T00:00:00+08:00", "terms": "115-2", "windows": ["預選"],
+    # 預選日間部 09:00 開放（selection_start 補正）→ open-burst 從 09:00 起
+    assert by_at["2026-12-07T09:00:00+08:00"] == {
+        "at": "2026-12-07T09:00:00+08:00", "terms": "115-2", "windows": ["預選"],
         "reason": "open-burst"}
-    assert by_at["2027-05-24T00:00:00+08:00"]["terms"] == "116-1"
+    assert "2026-12-07T00:00:00+08:00" not in by_at
+    assert by_at["2027-05-24T09:00:00+08:00"]["terms"] == "116-1"
     assert by_at["2027-03-22T00:00:00+08:00"]["windows"] == ["期中撤選"]
-    assert by_at["2027-02-22T00:00:00+08:00"]["windows"] == ["開學後加退選"]
+    assert by_at["2027-02-22T09:00:00+08:00"]["windows"] == ["開學後加退選"]
 
 
 def test_close_slots_for_day_and_evening(terms):
