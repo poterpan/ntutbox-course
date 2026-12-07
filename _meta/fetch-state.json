@@ -131,6 +131,11 @@
     "changed_at": "2026-11-30T11:41:36+08:00",
     "checked_at": "2026-11-30T11:41:36+08:00",
     "content_sha256": "26d17ff4abd7d992695fc29ca155d8238e0213a6473b3ba1889256c9149ae9ac"
+   },
+   "115-2": {
+    "changed_at": "2026-12-07T11:26:33+08:00",
+    "checked_at": "2026-12-07T11:26:33+08:00",
+    "content_sha256": "5e81001e8e1123d7007486efc2ac3f4523b9fc7a6c6a50b60dc0c19c37413740"
    }
   },
   "enrollment": {
@@ -264,16 +269,16 @@
     "content_sha256": "343cdf7a218022f668c4aaa0ec6506f520e9394e8f4a286a14db24329be313a1"
    },
    "115-2": {
-    "changed_at": "2026-11-30T12:08:16+08:00",
-    "checked_at": "2026-11-30T12:08:16+08:00",
-    "content_sha256": "b579ad25f14c65c69a22dbfabb8734938619424c17aa10eadca974a49bdfbd6f"
+    "changed_at": "2026-12-07T11:49:25+08:00",
+    "checked_at": "2026-12-07T11:49:25+08:00",
+    "content_sha256": "ec5bcb5b10c4d90ae8d4911e392ba0dca03198c1d7d25ae2c187167521e14bd6"
    }
   },
   "standards": {
    "_global": {
-    "changed_at": "2026-11-30T12:02:12+08:00",
-    "checked_at": "2026-11-30T12:02:12+08:00",
-    "content_sha256": "5218477cd2bd85e2c65369f07f8e5c3fb4707aaffcac484b8bfa61f5b2e2a045"
+    "changed_at": "2026-12-07T11:46:57+08:00",
+    "checked_at": "2026-12-07T11:46:57+08:00",
+    "content_sha256": "0e82fd6b3584f4ff03d7a444191c59afc307211fb87bbb7e287b7094c4d78808"
    }
   }
  },

@@ -1,0 +1,17 @@
+{
+ "schema_version": 1,
+ "term_key": "115-2",
+ "parser_version": "progress/1.0.0",
+ "term_weeks_available": true,
+ "syllabi": 1613,
+ "status_counts": {
+  "resolved": 1095,
+  "partial": 149,
+  "unparsed": 369
+ },
+ "week_cells": {
+  "total": 29034,
+  "with_topic": 20254,
+  "rate": 0.697596
+ }
+}
