@@ -2,13 +2,13 @@
  "source": {
   "type": "google_calendar_ics",
   "url": "https://calendar.google.com/calendar/ical/docfuhim9b22fqvp2tk842ak3c%40group.calendar.google.com/public/basic.ics",
-  "content_sha256": "d3e48686097e226513b71040e81b92a1726ce8b4bd33ea10c1b34a3aed8a1172",
-  "fetched_at": "2026-12-07T09:37:56+08:00",
+  "content_sha256": "df69e6df53920482560a4fe85aeede7fa488ebbd59bc461dc64cbba887cfda9f",
+  "fetched_at": "2026-12-09T12:27:15+08:00",
   "parser_version": "calendar-events/1.1.0"
  },
  "horizon": {
   "max_start": "2027-07-03",
   "ok": true,
-  "checked_at": "2026-12-07T09:37:56+08:00"
+  "checked_at": "2026-12-09T12:27:15+08:00"
  }
 }
