@@ -1,11 +1,11 @@
 {
  "term": "115-2",
  "courses_with_meetings": 2111,
- "full": 777,
+ "full": 787,
  "partial": 10,
- "missing": 1324,
+ "missing": 1314,
  "split": 7,
- "conflict": 1,
+ "conflict": 0,
  "list_cap": 50,
  "partial_ids": [
   "368169",
@@ -19,7 +19,5 @@
   "373567",
   "373588"
  ],
- "conflict_ids": [
-  "372087"
- ]
+ "conflict_ids": []
 }
