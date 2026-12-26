@@ -17,6 +17,9 @@ importers:
       '@tanstack/react-virtual':
         specifier: ^3.14.2
         version: 3.14.2(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      bopomatch:
+        specifier: file:vendor/bopomatch-0.1.0-dev.0.tgz
+        version: file:vendor/bopomatch-0.1.0-dev.0.tgz
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -1762,6 +1765,11 @@ packages:
   body-parser@2.2.2:
     resolution: {integrity: sha512-oP5VkATKlNwcgvxi0vM0p/D3n2C3EReYVX+DNYs5TjZFn/oQt2j+4sVJtSMr18pdRr8wjTcBl6LoV+FUwzPmNA==}
     engines: {node: '>=18'}
+
+  bopomatch@file:vendor/bopomatch-0.1.0-dev.0.tgz:
+    resolution: {integrity: sha512-ZBzpq6LqrqHnweg7IQg11BdPTePesqF7o4ZzGWqZRLsRNulhCqQu9Q9vFODsYwUDNT9IzB2EA64+39K0U0Y77w==, tarball: file:vendor/bopomatch-0.1.0-dev.0.tgz}
+    version: 0.1.0-dev.0
+    engines: {node: '>=20'}
 
   brace-expansion@1.1.15:
     resolution: {integrity: sha512-EwOCDEex4quD37XhqM3omwtMoJjr//isUZz1JopUNWms+4Z2ViyM/k1YIRePpoVNnQhENnxtFjLaxNHrT7xIUg==}
@@ -3677,6 +3685,7 @@ packages:
 
   tw-animate-css@1.4.0:
     resolution: {integrity: sha512-7bziOlRqH0hJx80h/3mbicLW7o8qLsH5+RaLR2t+OHM3D0JlWGODQKQ4cxbK7WlvmUxpcj6Kgu6EKqjrGFe3QQ==}
+    deprecated: Versions prior to 1.5.0 are no longer maintained. Please update to version 1.5.0+
 
   type-check@0.4.0:
     resolution: {integrity: sha512-XleUoc9uwGXqjWwXaUTZAmzMcFZ5858QA2vvx1Ur5xIcixXIP+8LnFDgRplU30us6teqdlskFfu+ae4K79Ooew==}
@@ -5481,6 +5490,8 @@ snapshots:
       type-is: 2.1.0
     transitivePeerDependencies:
       - supports-color
+
+  bopomatch@file:vendor/bopomatch-0.1.0-dev.0.tgz: {}
 
   brace-expansion@1.1.15:
     dependencies:

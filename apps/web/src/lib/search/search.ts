@@ -1,3 +1,4 @@
+import { search as zhuyinSearch } from "bopomatch";
 import type { SearchDoc } from "./build-index";
 import { normalize, bigrams } from "./normalize";
 
@@ -37,8 +38,19 @@ export function search(docs: SearchDoc[], rawQuery: string, opts: SearchOptions 
     }
     if (score > 0) scored.push({ doc, score });
   }
+  // Nothing matched as text: the query may be zhuyin typed with the wrong input method
+  // ("y xul4ru,6e.4" for 資料結構), bopomofo still being composed, or several words that
+  // sit in different fields. Uses the raw query — the space key is the first tone.
+  if (scored.length === 0) return zhuyinFallback(docs, rawQuery, limit);
+
   scored.sort((a, b) =>
     b.score - a.score || a.doc.offeringId.localeCompare(b.doc.offeringId), // tie-break: offering_id asc
   );
   return scored.slice(0, limit).map((s) => s.doc);
+}
+
+const docFields = (doc: SearchDoc) => doc.fields;
+
+function zhuyinFallback(docs: SearchDoc[], rawQuery: string, limit: number): SearchDoc[] {
+  return zhuyinSearch(docs, rawQuery, { keys: [docFields], limit }).map((hit) => hit.item);
 }
