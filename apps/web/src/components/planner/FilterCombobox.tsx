@@ -4,6 +4,7 @@ import { CheckIcon } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { SearchInput } from "@/components/ui/search-input";
 import { filterChipVariants, CountBadge } from "@/components/ui/filter-chip";
+import { filterWithZhuyin } from "@/lib/search/filter-with-zhuyin";
 import { cn } from "@/lib/utils";
 
 export interface ComboOption {
@@ -33,13 +34,10 @@ export function FilterCombobox({
 }) {
   const [q, setQ] = useState("");
   const active = selected.length;
-  const filtered = useMemo(() => {
-    const n = q.trim().toLowerCase();
-    if (!n) return options;
-    return options.filter(
-      (o) => o.label.toLowerCase().includes(n) || o.value.toLowerCase().includes(n),
-    );
-  }, [q, options]);
+  const filtered = useMemo(
+    () => (q.trim() ? filterWithZhuyin(options, q, (o) => [o.label], (o) => [o.value]) : options),
+    [q, options],
+  );
 
   return (
     <Popover>

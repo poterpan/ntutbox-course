@@ -5,5 +5,4 @@ allowBuilds:
   workerd: true
 minimumReleaseAgeExclude:
   - '@ntutbox/map-indoor@0.12.2'
-  # 尚未發布到 npm，以 vendor/ 內的打包檔引用；registry 查不到，無法檢查發布時間
-  - 'bopomatch@0.1.0-dev.0'
+  - 'bopomatch@0.2.0'

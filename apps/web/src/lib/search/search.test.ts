@@ -93,4 +93,22 @@ describe("search — zhuyin fallback (wrong input method)", () => {
   it("respects the result cap", () => {
     expect(search(real, "y ej/ ", { limit: 1 })).toHaveLength(1); // 資工
   });
+  it("finds a course when the input method picked a wrong homophone", () => {
+    expect(ids("資料節構")).toEqual(["360712"]);
+    expect(ids("演蒜法")).toEqual(["360820"]);
+  });
+  it("ranks a course-name match ahead of a teacher or unit match", () => {
+    const docs = buildIndex([
+      { offering_id: "1", course_code: "A", name: { zh: "微積分", en: null }, teachers: [{ code: "1", name: "林設計" }], unit_name: "X", classes: [] },
+      { offering_id: "2", course_code: "B", name: { zh: "設計思考", en: null }, teachers: [{ code: "2", name: "王大明" }], unit_name: "Y", classes: [] },
+    ] as unknown as CourseOffering[]);
+    expect(search(docs, "gk4ru4").map((d) => d.offeringId)).toEqual(["2", "1"]); // 設計
+  });
+  it("matches codes literally across fields but never reads them as zhuyin", () => {
+    expect(ids("2b05003 y xul4")).toEqual(["360712"]); // 課程編碼 + 資料
+    const docs = buildIndex([
+      { offering_id: "機械", course_code: "X", name: { zh: "A", en: null }, teachers: [], unit_name: "", classes: [] },
+    ] as unknown as CourseOffering[]);
+    expect(search(docs, "ru vu,4")).toEqual([]);
+  });
 });

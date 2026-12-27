@@ -8,8 +8,10 @@ export interface SearchDoc {
   blob: string;         // normalized concat of all searchable fields
   bigrams: Set<string>; // bigrams of blob
   // Original (un-normalized) text for the zhuyin fallback in search(): names, teachers,
-  // codes, unit, classes. notes_raw is left out — free text makes phonetic matches noisy.
+  // unit, classes. notes_raw is left out — free text makes phonetic matches noisy.
   fields?: string[];
+  // offering_id + course_code as written; matched literally only in the fallback.
+  codes?: string[];
 }
 
 export function buildIndex(courses: CourseOffering[]): SearchDoc[] {
@@ -24,13 +26,14 @@ export function buildIndex(courses: CourseOffering[]): SearchDoc[] {
     ];
     const blob = parts.map(normalize).join("|");
     const codeKeys = [normalize(c.offering_id), normalize(c.course_code)].filter(Boolean);
+    const present = (v: unknown): v is string => typeof v === "string" && v !== "";
     const fields = [
       c.name?.zh, c.name?.en,
       ...(c.teachers ?? []).map((t) => t.name),
-      c.offering_id, c.course_code,
       c.unit_name,
       ...(c.classes ?? []).map((k) => k.name),
-    ].filter((v): v is string => typeof v === "string" && v !== "");
+    ].filter(present);
+    const codes = [c.offering_id, c.course_code].filter(present);
     return {
       offeringId: c.offering_id,
       codeKeys,
@@ -38,6 +41,7 @@ export function buildIndex(courses: CourseOffering[]): SearchDoc[] {
       blob,
       bigrams: bigrams(blob.replace(/\|/g, "")),
       fields,
+      codes,
     };
   });
 }

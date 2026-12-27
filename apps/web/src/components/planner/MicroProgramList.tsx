@@ -6,6 +6,7 @@ import { useTermStore } from "@/store/term-store";
 import { useUiStore } from "@/store/ui-store";
 import { SearchInput } from "@/components/ui/search-input";
 import { AccentButton } from "@/components/ui/accent-button";
+import { filterWithZhuyin } from "@/lib/search/filter-with-zhuyin";
 
 // OAA 微學程專區外連（清單底部固定）——完整規定與 PDF 只在教務處官網，站內不重製。
 function OaaLink() {
@@ -33,11 +34,8 @@ export function MicroProgramList() {
 
   const programs = useMemo(() => {
     const all = data?.programs ?? [];
-    const q = query.trim().toLowerCase();
-    if (!q) return all;
-    return all.filter(
-      (p) => p.name.toLowerCase().includes(q) || p.code.toLowerCase().includes(q),
-    );
+    if (!query.trim()) return all;
+    return filterWithZhuyin(all, query, (p) => [p.name], (p) => [p.code]);
   }, [data, query]);
 
   return (

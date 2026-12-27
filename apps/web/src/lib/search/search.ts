@@ -39,8 +39,9 @@ export function search(docs: SearchDoc[], rawQuery: string, opts: SearchOptions 
     if (score > 0) scored.push({ doc, score });
   }
   // Nothing matched as text: the query may be zhuyin typed with the wrong input method
-  // ("y xul4ru,6e.4" for 資料結構), bopomofo still being composed, or several words that
-  // sit in different fields. Uses the raw query — the space key is the first tone.
+  // ("y xul4ru,6e.4" for 資料結構), bopomofo still being composed, a wrong homophone picked
+  // by the input method, or several words that sit in different fields.
+  // Uses the raw query — the space key is the first tone.
   if (scored.length === 0) return zhuyinFallback(docs, rawQuery, limit);
 
   scored.sort((a, b) =>
@@ -49,8 +50,13 @@ export function search(docs: SearchDoc[], rawQuery: string, opts: SearchOptions 
   return scored.slice(0, limit).map((s) => s.doc);
 }
 
-const docFields = (doc: SearchDoc) => doc.fields;
+// Course names rank ahead of other fields; codes are never read as zhuyin.
+const fallbackKeys = [
+  { key: (doc: SearchDoc) => doc.fields?.[0], weight: 2 },
+  (doc: SearchDoc) => doc.fields?.slice(1),
+  { key: (doc: SearchDoc) => doc.codes, phonetic: false },
+];
 
 function zhuyinFallback(docs: SearchDoc[], rawQuery: string, limit: number): SearchDoc[] {
-  return zhuyinSearch(docs, rawQuery, { keys: [docFields], limit }).map((hit) => hit.item);
+  return zhuyinSearch(docs, rawQuery, { keys: fallbackKeys, limit }).map((hit) => hit.item);
 }

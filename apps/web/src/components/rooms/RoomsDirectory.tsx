@@ -12,6 +12,7 @@ import { SearchInput } from "@/components/ui/search-input";
 import { filterChipVariants } from "@/components/ui/filter-chip";
 import { roomNow, type PeriodsLike } from "@/lib/rooms/room-now";
 import { roomHref, type RoomGisRef } from "@/lib/rooms/rooms-view";
+import { filterWithZhuyin } from "@/lib/search/filter-with-zhuyin";
 import { cn } from "@/lib/utils";
 import { useNow } from "./RoomTimetable";
 
@@ -34,9 +35,17 @@ export interface DirectoryGroup {
   rooms: DirectoryRoom[];
 }
 
-function matches(r: DirectoryRoom, building: string, q: string): boolean {
-  if (!q) return true;
-  return [r.name, r.raw, r.code, building].some((s) => s.toLowerCase().includes(q));
+/** 符合搜尋的教室；沒有查詢時回傳 null（全部都算）。原文找不到時會改以注音解讀。 */
+function matchedRooms(groups: DirectoryGroup[], query: string): Set<DirectoryRoom> | null {
+  if (!query.trim()) return null;
+  const entries = groups.flatMap((g) => g.rooms.map((room) => ({ room, building: g.buildingName })));
+  const found = filterWithZhuyin(
+    entries,
+    query,
+    (e) => [e.room.name, e.room.raw, e.building],
+    (e) => [e.room.code],
+  );
+  return new Set(found.map((e) => e.room));
 }
 
 export function RoomsDirectory({ groups, periods }: { groups: DirectoryGroup[]; periods: PeriodsLike }) {
@@ -48,18 +57,18 @@ export function RoomsDirectory({ groups, periods }: { groups: DirectoryGroup[]; 
   const freeEnabled = activeKey !== null;
   const applyFree = freeOnly && freeEnabled;
 
-  const q = query.trim().toLowerCase();
+  const matched = useMemo(() => matchedRooms(groups, query), [groups, query]);
   const filtered = useMemo(
     () =>
       groups
         .map((g) => ({
           ...g,
           rooms: g.rooms.filter(
-            (r) => matches(r, g.buildingName, q) && (!applyFree || !r.slotKeys.includes(activeKey!)),
+            (r) => (!matched || matched.has(r)) && (!applyFree || !r.slotKeys.includes(activeKey!)),
           ),
         }))
         .filter((g) => g.rooms.length > 0),
-    [groups, q, applyFree, activeKey],
+    [groups, matched, applyFree, activeKey],
   );
   const total = groups.reduce((n, g) => n + g.rooms.length, 0);
   const shown = filtered.reduce((n, g) => n + g.rooms.length, 0);
@@ -99,7 +108,7 @@ export function RoomsDirectory({ groups, periods }: { groups: DirectoryGroup[]; 
           ? "現在不是上課節次，「目前沒排課」暫時停用。"
           : applyFree
             ? `第 ${current!.active!.period} 節依課表沒排課的教室 ${shown} 間（不保證空著）。`
-            : q
+            : matched
               ? `符合的教室 ${shown} 間，共 ${total} 間。`
               : `共 ${total} 間教室。`}
       </p>

@@ -18,8 +18,8 @@ importers:
         specifier: ^3.14.2
         version: 3.14.2(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       bopomatch:
-        specifier: file:vendor/bopomatch-0.1.0-dev.0.tgz
-        version: file:vendor/bopomatch-0.1.0-dev.0.tgz
+        specifier: 0.2.0
+        version: 0.2.0
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -1766,9 +1766,8 @@ packages:
     resolution: {integrity: sha512-oP5VkATKlNwcgvxi0vM0p/D3n2C3EReYVX+DNYs5TjZFn/oQt2j+4sVJtSMr18pdRr8wjTcBl6LoV+FUwzPmNA==}
     engines: {node: '>=18'}
 
-  bopomatch@file:vendor/bopomatch-0.1.0-dev.0.tgz:
-    resolution: {integrity: sha512-ZBzpq6LqrqHnweg7IQg11BdPTePesqF7o4ZzGWqZRLsRNulhCqQu9Q9vFODsYwUDNT9IzB2EA64+39K0U0Y77w==, tarball: file:vendor/bopomatch-0.1.0-dev.0.tgz}
-    version: 0.1.0-dev.0
+  bopomatch@0.2.0:
+    resolution: {integrity: sha512-Fxq2gn/jLLZqItUAv7lRnppaObHUsGevZ0KvJy/yyk5KxCj7OZSOXKTkIZIMSXs2UQAWyhrt56Vt/+UJarzFOw==}
     engines: {node: '>=20'}
 
   brace-expansion@1.1.15:
@@ -5491,7 +5490,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  bopomatch@file:vendor/bopomatch-0.1.0-dev.0.tgz: {}
+  bopomatch@0.2.0: {}
 
   brace-expansion@1.1.15:
     dependencies:
