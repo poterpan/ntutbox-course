@@ -3,15 +3,15 @@
  "term_key": "115-2",
  "parser_version": "progress/1.0.0",
  "term_weeks_available": true,
- "syllabi": 1907,
+ "syllabi": 1944,
  "status_counts": {
-  "resolved": 1282,
-  "partial": 178,
-  "unparsed": 447
+  "resolved": 1306,
+  "partial": 180,
+  "unparsed": 458
  },
  "week_cells": {
-  "total": 34326,
-  "with_topic": 23689,
-  "rate": 0.690118
+  "total": 34992,
+  "with_topic": 24124,
+  "rate": 0.689415
  }
 }

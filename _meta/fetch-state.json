@@ -133,9 +133,9 @@
     "content_sha256": "26d17ff4abd7d992695fc29ca155d8238e0213a6473b3ba1889256c9149ae9ac"
    },
    "115-2": {
-    "changed_at": "2026-12-21T09:20:11+08:00",
-    "checked_at": "2026-12-21T09:20:11+08:00",
-    "content_sha256": "2ba62bec77ee902695cd2debcd6066b886182459e66ed881c384f849358010ed"
+    "changed_at": "2026-12-28T10:16:01+08:00",
+    "checked_at": "2026-12-28T10:16:01+08:00",
+    "content_sha256": "1e40c13aba8cfb4d1c9deb2205403dda17dc94e3c1f328f4603e628972902c52"
    }
   },
   "enrollment": {
@@ -269,15 +269,15 @@
     "content_sha256": "343cdf7a218022f668c4aaa0ec6506f520e9394e8f4a286a14db24329be313a1"
    },
    "115-2": {
-    "changed_at": "2026-12-21T09:43:28+08:00",
-    "checked_at": "2026-12-21T09:43:28+08:00",
-    "content_sha256": "3274b666edda4120b42e82337dece9fefc3392abfc0a7258e6c2f182a2f9e44e"
+    "changed_at": "2026-12-28T10:40:36+08:00",
+    "checked_at": "2026-12-28T10:40:36+08:00",
+    "content_sha256": "8552027a700357a2a8e1dd67905b7d269af15a22c1243d614be84486d411a7c4"
    }
   },
   "standards": {
    "_global": {
     "changed_at": "2026-12-07T11:46:57+08:00",
-    "checked_at": "2026-12-21T09:40:52+08:00",
+    "checked_at": "2026-12-28T10:38:03+08:00",
     "content_sha256": "0e82fd6b3584f4ff03d7a444191c59afc307211fb87bbb7e287b7094c4d78808"
    }
   }
