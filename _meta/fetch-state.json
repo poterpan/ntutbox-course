@@ -3,14 +3,14 @@
   "calendar": {
    "_global": {
     "changed_at": "2026-12-09T12:27:15+08:00",
-    "checked_at": "2027-01-01T09:01:46+08:00",
+    "checked_at": "2027-01-02T08:59:57+08:00",
     "content_sha256": "16eb729ac76c6971cebdecb44cfce896aa0fa94cfb648ba91dc0b2ddd5967400"
    }
   },
   "campus_gis": {
    "_global": {
     "changed_at": "2026-11-16T07:52:12+08:00",
-    "checked_at": "2027-01-01T09:07:36+08:00",
+    "checked_at": "2027-01-02T09:05:41+08:00",
     "content_sha256": "0dde048e2b27cd6c21f8ee9565873a3094772f37282ec59770bf151bfccfb30b"
    }
   },
@@ -72,7 +72,7 @@
    },
    "115-2": {
     "changed_at": "2027-01-01T09:06:09+08:00",
-    "checked_at": "2027-01-01T09:06:09+08:00",
+    "checked_at": "2027-01-02T09:04:15+08:00",
     "content_sha256": "23598576c59b7e9f5e7d0d15e8338ff9d76da9543b8b3dbeebad95fdef4b6109"
    }
   },
@@ -196,7 +196,7 @@
    },
    "115-2": {
     "changed_at": "2027-01-01T09:01:00+08:00",
-    "checked_at": "2027-01-01T09:06:09+08:00",
+    "checked_at": "2027-01-02T09:04:15+08:00",
     "content_sha256": "dd1a7cdad84b77e89c40f2b3fe5a3c5682d9213fdc04d3404b84e2c24e1fc43f"
    }
   },
@@ -258,7 +258,7 @@
    },
    "115-2": {
     "changed_at": "2026-12-09T12:32:53+08:00",
-    "checked_at": "2027-01-01T09:07:35+08:00",
+    "checked_at": "2027-01-02T09:05:41+08:00",
     "content_sha256": "bcdf9c2eb5ea56d70051daf8ade844f0e05c5503cb280b0301b9d34a05e9a758"
    }
   },
